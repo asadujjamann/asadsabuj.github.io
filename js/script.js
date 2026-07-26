@@ -97,7 +97,8 @@ const titles = [
     'Figma to WordPress',
     'Elementor Pro Developer',
     'WooCommerce Specialist',
-    'Divi Developer'
+    'Divi Developer',
+    'Figma to Gutenberg',
 ];
 let tIndex = 0, cIndex = 0, deleting = false;
 const subtitle = document.getElementById('heroSubtitle');
