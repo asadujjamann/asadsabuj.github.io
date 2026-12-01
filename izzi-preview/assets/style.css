@@ -11,14 +11,14 @@
   --card:         #FFFFFF;
   --ink:          #16181D;
   --ink-soft:     #4D535E;
-  --ink-faint:    #767D89;
+  --ink-faint:    #6A717D;
 
   --blue:         #2B4CA0;
   --blue-deep:    #1B3372;
   --blue-wash:    #EAF0FF;
 
   --coral:        #D9441E;
-  --coral-soft:   #E8552F;
+  --coral-soft:   #D9441E;
   --coral-wash:   #FFEFE9;
 
   --marigold:     #E0940F;
@@ -143,10 +143,10 @@ h1, h2, h3, h4 {
   display: inline-flex; align-items: center; gap: .4rem;
   background: var(--coral); color: #fff; text-decoration: none;
   padding: .55rem 1.05rem; border-radius: 99px; font-weight: 600; font-size: .9rem;
-  box-shadow: 0 2px 0 var(--coral) , var(--shadow-s);
+  box-shadow: var(--shadow-s);
   transition: transform .12s ease, background .15s ease;
 }
-.header-cta:hover { background: #BE3817; color: #fff; transform: translateY(-1px); }
+.header-cta:hover { background: #8F2810; color: #fff; transform: translateY(-1px); }
 
 .nav-toggle { display: none; }
 
@@ -177,7 +177,7 @@ h1, h2, h3, h4 {
 }
 .btn:hover { transform: translateY(-1px); }
 .btn--primary { background: var(--coral); color: #fff; }
-.btn--primary:hover { background: #BE3817; color: #fff; }
+.btn--primary:hover { background: #8F2810; color: #fff; }
 .btn--ink { background: var(--ink); color: #fff; }
 .btn--ink:hover { background: #000; color: #fff; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
@@ -369,7 +369,7 @@ a:hover > .book, .card:hover .book { transform: translateY(-4px) rotate(-1deg); 
 .theme-tag b { font-weight: 600; color: var(--ink); }
 
 /* ---------- about teaser ---------- */
-.about-teaser { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: center; }
+.about-teaser { display: grid; grid-template-columns: 210px 1fr; gap: 2rem; align-items: center; }
 .avatar {
   width: 180px; height: 180px; border-radius: 50%; background: var(--marigold-wash);
   display: grid; place-items: center; border: 4px solid var(--card); box-shadow: var(--shadow);
@@ -377,6 +377,22 @@ a:hover > .book, .card:hover .book { transform: translateY(-4px) rotate(-1deg); 
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 720px) { .about-teaser { grid-template-columns: 1fr; text-align: left; } .avatar { width: 130px; height: 130px; font-size: 2.6rem; } }
+
+/* ---------- portrait (real photo, 4:3) ---------- */
+.portrait {
+  border-radius: 18px; overflow: hidden; background: var(--paper-2);
+  border: 4px solid var(--card); box-shadow: var(--shadow); line-height: 0;
+}
+.portrait img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+".about-teaser .portrait { width: 210px; }
+.about-teaser--flip { grid-template-columns: 1fr 240px; align-items: start; }
+.about-teaser--flip .portrait { width: 240px; }
+@media (max-width: 720px) {
+  .about-teaser--flip { grid-template-columns: 1fr; }
+  .about-teaser--flip .portrait { order: -1; width: 200px; }
+}
+.authorbox .portrait { width: 118px; }
+@media (max-width: 720px) { .about-teaser .portrait { width: 170px; } }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--ink); color: #D8D4CB; margin-top: 3rem; padding: 3rem 0 2rem; font-size: .9375rem; }
@@ -511,14 +527,14 @@ a:hover > .book, .card:hover .book { transform: translateY(-4px) rotate(-1deg); 
 
 /* author box */
 .authorbox {
-  display: grid; grid-template-columns: 92px 1fr; gap: 1.5rem; align-items: center;
+  display: grid; grid-template-columns: 118px 1fr; gap: 1.5rem; align-items: center;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l);
   padding: 1.6rem 1.8rem; margin: 3rem 0 0;
 }
 .authorbox .avatar { width: 92px; height: 92px; font-size: 2rem; }
 .authorbox h2 { font-size: 1.15rem; margin-bottom: .4rem; }
 .authorbox p { margin: 0 0 .8rem; color: var(--ink-soft); font-size: .9375rem; }
-@media (max-width: 560px) { .authorbox { grid-template-columns: 1fr; } .authorbox .avatar { width: 72px; height: 72px; font-size: 1.6rem; } }
+@media (max-width: 560px) { .authorbox { grid-template-columns: 1fr; } .authorbox .avatar { width: 72px; height: 72px; font-size: 1.6rem; } .authorbox .portrait { width: 150px; } }
 
 /* comments teaser */
 .comments-teaser { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 2rem; }
