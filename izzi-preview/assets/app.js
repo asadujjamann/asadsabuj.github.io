@@ -79,3 +79,32 @@
     });
   });
 })();
+
+/* ---- archive theme filter ---- */
+(function () {
+  "use strict";
+  var bar = document.querySelector("[data-filterbar]");
+  var grid = document.querySelector("[data-filter-grid]");
+  if (!bar || !grid) return;
+  var empty = document.querySelector("[data-empty]");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-tags]"));
+
+  bar.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-filter]");
+    if (!btn) return;
+    var want = btn.getAttribute("data-filter");
+
+    Array.prototype.forEach.call(bar.querySelectorAll("[data-filter]"), function (b) {
+      b.classList.toggle("is-on", b === btn);
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = want === "all" || (" " + c.getAttribute("data-tags") + " ").indexOf(" " + want + " ") > -1;
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown !== 0;
+  });
+})();
