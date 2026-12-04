@@ -634,3 +634,31 @@ table.compare tbody tr:hover { background: var(--paper-2); }
   box-shadow: var(--shadow-s);
 }
 @media (max-width: 560px) { .why-photo { float: none; width: 100%; margin: 1rem 0; } }
+
+
+/* ---------- empty shelf ---------- */
+.section--tight { padding-bottom: 1rem; }
+.shelf-empty {
+  text-align: center; padding: 3.5rem 2rem; border: 2px dashed var(--line);
+  border-radius: var(--radius-l); background: var(--card);
+}
+.shelf-empty__icon {
+  width: 56px; height: 56px; margin: 0 auto 1.1rem; border-radius: 16px;
+  background: var(--marigold-wash); color: var(--marigold);
+  display: grid; place-items: center;
+}
+.shelf-empty__icon svg { width: 28px; height: 28px; }
+.shelf-empty h3 { font-size: 1.3rem; margin-bottom: .6rem; }
+.shelf-empty p { margin: 0 auto; max-width: 46ch; color: var(--ink-soft); font-size: .975rem; }
+
+/* a shelf with no filter row still needs a rule under the heading */
+.archive-head--bare { padding-bottom: 0; }
+.archive-head--bare p { margin-bottom: 0; }
+.archive-head--bare::after {
+  content: ""; display: block; margin-top: 1.75rem; border-bottom: 1px solid var(--line);
+}
+
+/* the subscribe button belongs in the mobile menu too, not hidden on phones */
+@media (max-width: 880px) {
+  .nav .header-cta { display: flex; margin-top: .6rem; width: 100%; justify-content: center; padding: .8rem 1rem; }
+}
